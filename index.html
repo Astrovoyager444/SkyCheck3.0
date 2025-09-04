@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCheck - Condizioni Osservative</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🔭 SkyCheck</h1>
+    <p>Inserisci le condizioni atmosferiche oppure usa il rilevamento automatico.</p>
+
+    <div class="inputs">
+      <label>Copertura nuvolosa (%) 
+        <input id="cloud" type="range" min="0" max="100" value="20">
+        <span id="cloudOut">20</span>
+      </label>
+      <label>Pressione (hPa) 
+        <input id="press" type="range" min="950" max="1050" value="1015">
+        <span id="pressOut">1015</span>
+      </label>
+      <label>Trasparenza (1-10) 
+        <input id="trans" type="range" min="1" max="10" value="7">
+        <span id="transOut">7</span>
+      </label>
+      <label>Umidità (%) 
+        <input id="hum" type="range" min="0" max="100" value="50">
+        <span id="humOut">50</span>
+      </label>
+      <label>Vento (km/h) 
+        <input id="wind" type="range" min="0" max="100" value="10">
+        <span id="windOut">10</span>
+      </label>
+      <label>Precipitazioni (%) 
+        <input id="prec" type="range" min="0" max="100" value="0">
+        <span id="precOut">0</span>
+      </label>
+      <label>Bortle (1-9) 
+        <input id="bortle" type="range" min="1" max="9" value="4">
+        <span id="bortleOut">4</span>
+      </label>
+      <label>Fase Lunare (0-1) 
+        <input id="moon" type="range" min="0" max="1" step="0.1" value="0.5">
+        <span id="moonOut">0.5</span>
+      </label>
+    </div>
+
+    <button id="evaluateBtn">🌌 Valuta Condizioni</button>
+    <button id="fetchWeather">📡 Meteo automatico (opz.)</button>
+
+    <div id="result" class="result">
+      <h2>Risultato</h2>
+      <div id="statusBadge" class="status">—</div>
+      <p id="scoreText"></p>
+      <ul id="reasonList"></ul>
+      <div id="tips"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
